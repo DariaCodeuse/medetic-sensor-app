@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitor Ambiental</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="layout">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand">Cuarto A-01</span>
+        <span class="brand-sub">Monitor ambiental</span>
+      </div>
+      <div class="topbar-right">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          En vivo
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+          <span class="theme-icon" id="themeIcon"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Controles -->
+      <section class="controls-bar">
+        <div class="control-group">
+          <label class="control-label">Zona</label>
+          <select id="zona" onchange="cambiarZona()">
+            <option value="floor">Suelo</option>
+            <option value="mid">Zona media</option>
+            <option value="ceiling">Techo</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label class="control-label">Sensor</label>
+          <select id="sensor"></select>
+        </div>
+        <div class="control-group">
+          <label class="control-label">Fecha</label>
+          <input type="date" id="fecha" onchange="cargarDatos()">
+        </div>
+      </section>
+
+      <!-- Última lectura -->
+      <section class="last-reading-label">
+        <span>Última lectura · <span id="ultimaHora">--</span></span>
+      </section>
+
+      <!-- Tarjetas de métricas -->
+      <section class="metrics">
+
+        <div class="metric-card temp">
+          <span class="metric-label">Temperatura</span>
+          <div class="metric-value-row">
+            <span class="metric-value" id="temp">--</span>
+            <span class="metric-unit">°C</span>
+          </div>
+          <div class="metric-bar-wrap">
+            <div class="metric-bar" id="barTemp"></div>
+          </div>
+        </div>
+
+        <div class="metric-card hum">
+          <span class="metric-label">Humedad</span>
+          <div class="metric-value-row">
+            <span class="metric-value" id="hum">--</span>
+            <span class="metric-unit">%</span>
+          </div>
+          <div class="metric-bar-wrap">
+            <div class="metric-bar" id="barHum"></div>
+          </div>
+        </div>
+
+        <div class="metric-card pres">
+          <span class="metric-label">Presión</span>
+          <div class="metric-value-row">
+            <span class="metric-value" id="pres">--</span>
+            <span class="metric-unit">hPa</span>
+          </div>
+          <div class="metric-bar-wrap">
+            <div class="metric-bar" id="barPres"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Tabla historial -->
+      <section class="historial">
+        <div class="historial-header">
+          <h2 class="section-title">Historial del día</h2>
+          <span class="reading-count" id="readingCount"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hora</th>
+                <th>Temp (°C)</th>
+                <th>Humedad (%)</th>
+                <th>Presión (hPa)</th>
+              </tr>
+            </thead>
+            <tbody id="tablaDatos"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
