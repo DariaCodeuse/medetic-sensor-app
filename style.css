@@ -149,6 +149,54 @@ body {
 
 .theme-toggle:hover { background: var(--border); }
 
+/* ── Referencia Exterior ────────────────────────── */
+.exterior-reference {
+  display: flex;
+  flex-direction: column;
+}
+
+.exterior-card {
+  background: var(--bg-surface);
+  border: 0.5px solid var(--border-md);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-image: linear-gradient(to right, var(--blue-50), transparent);
+}
+
+[data-theme="dark"] .exterior-card {
+  background-image: linear-gradient(to right, #081828, transparent);
+}
+
+.exterior-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--blue-600);
+  text-transform: uppercase;
+}
+
+.exterior-metrics {
+  display: flex;
+  gap: 24px;
+}
+
+.ext-item {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text);
+}
+
+.ext-item strong {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-right: 4px;
+}
+
 /* ── Controls ──────────────────────────────────────────── */
 .controls-bar {
   display: flex;
@@ -157,13 +205,36 @@ body {
   background: var(--bg-surface);
   border: 0.5px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 16px 20px;
+  padding: 12px 15px;
+}
+
+/* Icono de flecha personalizado para los select */
+select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236B6F76' viewBox='0 0 16 16'%3%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
 }
 
 .control-group {
   display: flex;
   flex-direction: column;
   gap: 5px;
+}
+
+.control-row-group {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.zone-select {
+  flex: 1; 
+}
+
+.sensor-select {
+  flex: 2;
 }
 
 .control-label {
@@ -191,6 +262,7 @@ select, input[type="date"] {
 select:focus, input[type="date"]:focus {
   border-color: var(--teal-200);
 }
+
 
 /* ── Last reading label ────────────────────────────────── */
 .last-reading-label {
@@ -343,13 +415,71 @@ tbody tr:hover td { background: var(--bg-muted); }
 /* ── Desktop ───────────────────────────────────────────── */
 @media (min-width: 640px) {
   .controls-bar {
+    display: flex;
     flex-direction: row;
     align-items: flex-end;
+    gap: 15px;
   }
   .control-group { flex: 1; }
 
-  .metric-value { font-size: 34px; }
+  .control-row-group {
+    flex: 2; 
+  }
+  
+  .date-select {
+    flex: 1;
+  }
 
+  /* Ajuste para que la tarjeta exterior sea más discreta en desktop */
+  .exterior-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 20px;
+  }
+  
+  .exterior-metrics {
+    gap: 32px;
+  }
+
+  .metric-value { font-size: 34px; }
   thead th, tbody td { text-align: center; }
   thead th:first-child, tbody td:first-child { text-align: left; }
+}
+
+.ext-hint {
+  font-size: 10px;
+  color: var(--text-hint);
+  font-style: italic;
+  margin-top: 4px;
+  display: block;
+}
+
+.exterior-card {
+  position: relative; /* Necesario para el icono absoluto */
+  background: var(--bg-surface);
+  border: 0.5px solid var(--border-md);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  overflow: hidden; /* Corta cualquier brillo excesivo del icono */
+  background-image: linear-gradient(to right, var(--blue-50), transparent);
+}
+
+.ext-weather-icon {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%); /* Lo centra verticalmente */
+  font-size: 3rem; /* Lo hacemos más grande para llenar el espacio */
+  opacity: 0.8;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+  pointer-events: none; /* Para que no interfiera si alguien intenta hacer clic */
+}
+
+/* En modo escritorio podemos hacerlo aún más grande */
+@media (min-width: 640px) {
+  .ext-weather-icon {
+    font-size: 3.5rem;
+    right: 30px;
+  }
 }
