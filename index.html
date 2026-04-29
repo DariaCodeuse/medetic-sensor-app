@@ -1,20 +1,23 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Monitor Ambiental</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <div class="layout">
 
     <header class="topbar">
       <div class="topbar-left">
-        <span class="brand">Cuarto A-01</span>
+        <span class="brand">Módulo MEDETIC</span>
         <span class="brand-sub">Monitor ambiental</span>
       </div>
       <div class="topbar-right">
@@ -30,34 +33,55 @@
 
     <main class="content">
 
-      <!-- Controles -->
+      <!-- Panel de Contraste Exterior (Persistente) -->
+      <aside class="exterior-reference">
+        <div class="exterior-card">
+          <!-- Contenedor de información -->
+          <div class="ext-info">
+            <span class="exterior-label">CONDICIONES EXTERIORES</span>
+            <div class="exterior-metrics">
+              <div class="ext-item"><strong>Temp:</strong> <span id="ext-temp">--</span>°C</div>
+              <div class="ext-item"><strong>Hum:</strong> <span id="ext-hum">--</span>%</div>
+            </div>
+            <span class="ext-hint">(última lectura de hoy)</span>
+          </div>
+
+          <!-- Icono posicionado a la derecha -->
+          <span id="ext-icon" class="ext-weather-icon"></span>
+        </div>
+      </aside>
+
+      <!-- Controles Actualizados -->
       <section class="controls-bar">
-        <div class="control-group">
-          <label class="control-label">Zona</label>
-          <select id="zona" onchange="cambiarZona()">
-            <option value="floor">Suelo</option>
-            <option value="mid">Zona media</option>
-            <option value="ceiling">Techo</option>
-          </select>
+        <!-- Nueva fila para Zona y Sensor -->
+        <div class="control-row-group">
+          <div class="control-group zone-select">
+            <label class="control-label">Zona</label>
+            <select id="zona" onchange="cambiarZona()">
+              <option value="interior">Interior</option>
+              <option value="exterior">Exterior</option>
+            </select>
+          </div>
+          <div class="control-group sensor-select">
+            <label class="control-label">Sensor</label>
+            <select id="sensor">
+            </select>
+          </div>
         </div>
-        <div class="control-group">
-          <label class="control-label">Sensor</label>
-          <select id="sensor"></select>
-        </div>
-        <div class="control-group">
+
+        <!-- La fecha se mantiene en su propia línea o según el flujo anterior -->
+        <div class="control-group date-select">
           <label class="control-label">Fecha</label>
           <input type="date" id="fecha" onchange="cargarDatos()">
         </div>
       </section>
 
-      <!-- Última lectura -->
       <section class="last-reading-label">
         <span>Última lectura · <span id="ultimaHora">--</span></span>
       </section>
 
       <!-- Tarjetas de métricas -->
       <section class="metrics">
-
         <div class="metric-card temp">
           <span class="metric-label">Temperatura</span>
           <div class="metric-value-row">
@@ -90,7 +114,6 @@
             <div class="metric-bar" id="barPres"></div>
           </div>
         </div>
-
       </section>
 
       <!-- Tabla historial -->
@@ -115,9 +138,9 @@
       </section>
 
     </main>
-
   </div>
 
   <script src="app.js"></script>
 </body>
+
 </html>
